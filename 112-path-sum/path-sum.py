@@ -6,10 +6,15 @@
 #         self.right = right
 class Solution:
     def hasPathSum(self, root: TreeNode | None, targetSum: int) -> bool:
-        if root is None:
-            return False
+        def dfs(node, curSum):
+            if node is None:
+                return False
 
-        if not root.left and not root.right:
-            return targetSum == root.val
+            curSum += node.val
 
-        return self.hasPathSum(root.left, targetSum - root.val) or self.hasPathSum(root.right, targetSum - root.val)
+            if node.left is None and node.right is None:
+                return curSum == targetSum
+
+            return dfs(node.left, curSum) or dfs(node.right, curSum)
+
+        return dfs(root, 0)
