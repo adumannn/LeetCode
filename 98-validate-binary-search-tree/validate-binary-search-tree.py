@@ -6,13 +6,13 @@
 #         self.right = right
 class Solution:
     def isValidBST(self, root: TreeNode | None) -> bool:
-        def valid(node, minimum, maximum):
-            if not node:
+        def valid(node, minn, maxx):
+            if node is None:
                 return True
-            
-            if not (node.val > minimum and node.val < maximum):
+
+            if not(node.val > minn and node.val < maxx):
                 return False
-            
-            return valid(node.left, minimum, node.val) and valid(node.right, node.val, maximum)
-        
-        return valid(root, float("-inf"), float("inf"))
+
+            return valid(node.left, minn, node.val) and valid(node.right, node.val, maxx)
+
+        return valid(root, float('-inf'), float('inf'))
