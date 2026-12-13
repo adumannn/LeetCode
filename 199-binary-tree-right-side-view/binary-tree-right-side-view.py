@@ -9,9 +9,10 @@ class Solution:
         res = []
 
         def dfs(node, depth):
+            nonlocal res
             if node is None:
                 return
-
+            
             if len(res) == depth:
                 res.append(node.val)
 
